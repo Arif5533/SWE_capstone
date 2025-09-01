@@ -1,0 +1,166 @@
+<html>
+<head>
+  <!-- Link the style sheets -->
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    /* General Styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #008B8B, #20B2AA);
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+    .navbar h2 {
+      font-weight: bold;
+      color: white;
+    }
+    .nav-link {
+      color: white !important;
+      font-size: 1.1rem;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #FFD700 !important;
+    }
+
+    /* Card Container */
+    .about-container {
+      width: 85%;
+      margin: 5% auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .about-container h1 {
+      font-weight: bold;
+      color: #008B8B;
+      margin-bottom: 15px;
+    }
+    .about-container p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Team Section */
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 40px;
+      gap: 25px;
+    }
+
+    .team .card {
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .team .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .team img {
+      height: 220px;
+      object-fit: cover;
+    }
+    .card-body {
+      text-align: center;
+      padding: 20px;
+    }
+    .card-body .title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #008B8B;
+    }
+    .card-body p {
+      margin: 6px 0;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <h2>Dealerships</h2>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarText">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- About Us Section -->
+  <div class="about-container">
+    <div class="banner text-center">
+      <h1>About Us</h1>
+      <p>
+        Welcome to <b>Best Cars Dealership</b>, home to the finest cars in North America.  
+        We specialize in both domestic and imported vehicles, offering quality at reasonable prices.  
+        Our mission is to make car buying an effortless and premium experience.
+      </p>
+    </div>
+
+    <!-- Team Members -->
+    <div class="team">
+      <div class="card">
+        <img src="/static/person.png" alt="Person1">
+        <div class="card-body">
+          <p class="title">John Doe</p>
+          <p>CEO & Founder</p>
+          <p>"Driven to redefine car buying with trust & transparency."</p>
+          <p><b>Email:</b> john@example.com</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="/static/person.png" alt="Person2">
+        <div class="card-body">
+          <p class="title">Emily Smith</p>
+          <p>Head of Sales</p>
+          <p>"Committed to finding you the perfect car at the perfect price."</p>
+          <p><b>Email:</b> emily@example.com</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="/static/person.png" alt="Person3">
+        <div class="card-body">
+          <p class="title">Michael Lee</p>
+          <p>Customer Relations</p>
+          <p>"Your satisfaction is our highest priority, always."</p>
+          <p><b>Email:</b> michael@example.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="/static/bootstrap.bundle.min.js"></script>
+</body>
+</html>
