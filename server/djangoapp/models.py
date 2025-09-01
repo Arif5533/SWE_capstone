@@ -1,3 +1,52 @@
+from django.db import models
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.utils.timezone import now
+
+# -------------------- Car Make Model -------------------- #
+class CarMake(models.Model):
+    name = models.CharField(max_length=100)  # Car make name
+    description = models.TextField()         # Description of the make
+    country = models.CharField(max_length=50, blank=True)  # Optional field for origin country
+    founded_year = models.IntegerField(
+        blank=True, null=True,
+        validators=[MinValueValidator(1800), MaxValueValidator(now().year)]
+    )  # Optional year founded
+
+    def __str__(self):
+        return self.name  # Return the name as string representation
+
+
+# -------------------- Car Model Model -------------------- #
+class CarModel(models.Model):
+    car_make = models.ForeignKey(CarMake, on_delete=models.CASCADE, related_name='models')  # Many-to-one relationship
+    dealer_id = models.IntegerField()  # Refers to a dealer in Cloudant or your database
+    name = models.CharField(max_length=100)  # Model name
+
+    # Car types with limited choices
+    CAR_TYPES = [
+        ('SEDAN', 'Sedan'),
+        ('SUV', 'SUV'),
+        ('WAGON', 'Wagon'),
+        ('COUPE', 'Coupe'),
+        ('HATCHBACK', 'Hatchback'),
+        # Add more types if needed
+    ]
+    type = models.CharField(max_length=10, choices=CAR_TYPES, default='SUV')
+
+    # Year of manufacture
+    year = models.IntegerField(
+        validators=[MinValueValidator(2015), MaxValueValidator(2023)]
+    )
+
+    color = models.CharField(max_length=30, blank=True)  # Optional color field
+    price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)  # Optional price field
+
+    def __str__(self):
+        # Show both make and model for clarity
+        return f"{self.car_make.name} {self.name}"
+
+
+
 # Uncomment the following imports before adding the Model code
 
 # from django.db import models
